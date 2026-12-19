@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- o ?v= força o navegador a baixar a versão nova depois de cada mudança -->
+    <link rel="stylesheet" href="styles.css?v=2">
+
+    <title>Chance no SISU</title>
+</head>
+
+<body>
+    <!-- Cabeçalho com título e descrição -->
+    <header class="cabecalho">
+        <div class="cabecalho-titulo">
+            <h1>Chance no <span class="destaque">SISU</span></h1>
+            <p>Descubra onde as suas notas do Enem têm mais chance de aprovação</p>
+        </div>
+    </header>
+
+    <main class="conteudo">
+        <!-- ----------------------------------------------------------------- -->
+        <!-- Formulário da simulação                                           -->
+        <!-- ----------------------------------------------------------------- -->
+        <form id="formSimulacao" class="painel formulario" onsubmit="return false;">
+            <!-- Notas do Enem -->
+            <fieldset class="grupo">
+                <legend>Suas notas no Enem</legend>
+                <div class="grade-notas">
+                    <label>Linguagens
+                        <input type="number" id="notaLinguagens" min="0" max="1000" step="0.1"
+                            placeholder="0 a 1000" required>
+                    </label>
+                    <label>Ciências Humanas
+                        <input type="number" id="notaHumanas" min="0" max="1000" step="0.1"
+                            placeholder="0 a 1000" required>
+                    </label>
+                    <label>Ciências da Natureza
+                        <input type="number" id="notaNatureza" min="0" max="1000" step="0.1"
+                            placeholder="0 a 1000" required>
+                    </label>
+                    <label>Matemática
+                        <input type="number" id="notaMatematica" min="0" max="1000" step="0.1"
+                            placeholder="0 a 1000" required>
+                    </label>
+                    <label>Redação
+                        <input type="number" id="notaRedacao" min="0" max="1000" step="0.1"
+                            placeholder="0 a 1000" required>
+                    </label>
+                </div>
+            </fieldset>
+
+            <!-- Cursos de interesse -->
+            <fieldset class="grupo">
+                <legend>Cursos de interesse <span id="cursosContador" class="dica">(até 10)</span></legend>
+                <div class="linha-curso">
+                    <!-- Campo de busca com a lista de sugestões logo abaixo -->
+                    <div class="busca-curso">
+                        <input type="search" id="campoCurso" placeholder="Digite o nome do curso..."
+                            autocomplete="off" role="combobox" aria-controls="sugestoesCursos"
+                            aria-expanded="false">
+                        <ul id="sugestoesCursos" class="sugestoes" role="listbox" hidden></ul>
+                    </div>
+                    <button type="button" class="botao botao-secundario"
+                        onclick="adicionarCurso()">Adicionar</button>
+                    <button type="button" id="botaoLimparCursos" class="botao botao-secundario"
+                        onclick="limparCursos()" hidden>Limpar</button>
+                </div>
+                <div id="cursosEscolhidos" class="etiquetas"></div>
+            </fieldset>
+
+            <!-- Modalidade e recorte de lugar -->
+            <fieldset class="grupo">
+                <legend>Modalidade e local</legend>
+                <div class="grade-local">
+                    <label class="campo-largo">Modalidade de concorrência
+                        <select id="campoModalidade"></select>
+                    </label>
+                    <label>Região
+                        <select id="campoRegiao">
+                            <option value="">Brasil inteiro</option>
+                        </select>
+                    </label>
+                    <label>UF
+                        <select id="campoUf">
+                            <option value="">Todas</option>
+                        </select>
+                    </label>
+                    <label>Município
+                        <select id="campoMunicipio" disabled>
+                            <option value="">Todos</option>
+                        </select>
+                    </label>
+                </div>
+            </fieldset>
+
+            <button type="button" id="botaoSimular" class="botao botao-primario botao-largo"
+                onclick="simularChances()">Simular chances</button>
+        </form>
+
+        <!-- ----------------------------------------------------------------- -->
+        <!-- Resultado da simulação                                            -->
+        <!-- ----------------------------------------------------------------- -->
+        <section id="resultado" class="resultado" hidden>
+            <div class="resultado-cabecalho">
+                <h2>Onde você tem mais chance</h2>
+                <p id="resultadoTotal" class="texto-suave"></p>
+            </div>
+
+            <!-- Resumo por faixa; cada cartão também filtra a lista -->
+            <div id="resumoFaixas" class="resumo"></div>
+
+            <!-- Lista das ofertas da maior para a menor chance -->
+            <div id="listaOfertas" class="lista-ofertas"></div>
+            <p id="mensagemVazia" class="mensagem-vazia" hidden>Nenhuma oferta nesta faixa.</p>
+        </section>
+
+        <!-- Aviso sobre a estimativa e a privacidade -->
+        <p class="rodape">
+            Estimativa estatística feita por um modelo de machine learning treinado com as
+            chamadas regulares do Sisu 2019 e 2022 e as notas de corte do Sisu 2025. Não é uma
+            garantia de aprovação. As notas informadas não são armazenadas.
+        </p>
+    </main>
+
+    <!-- Área de avisos temporários (toasts) -->
+    <div id="aviso"></div>
+
+    <script src="scripts.js?v=2"></script>
+</body>
+
+</html>

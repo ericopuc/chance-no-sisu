@@ -1,0 +1,550 @@
+/* ----------------------------------------------------------------------
+   Reset / box-model básico e variáveis de tema (escuro)
+   ---------------------------------------------------------------------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --fundo: #000;
+    --painel: #222;
+    --painel-claro: #333;
+    --borda: #3a3a38;
+    --texto: #e8e6e3;
+    --texto-suave: #a8a6a1;
+    --texto-fraco: #75736e;
+    --acento: #d22;
+    --acento-escuro: #a22;
+    --chance-alta: #7fb77e;
+    --chance-media: #e0b354;
+    --chance-baixa: #d9776f;
+    --chance-sem-chance: #a8564f;
+    --chance-inelegivel: #75736e;
+    --sombra: 0 12px 40px rgba(0, 0, 0, 0.5);
+    --timing: 0.4s;
+}
+
+body {
+    font-family: Verdana, sans-serif;
+    background-color: var(--fundo);
+    color: var(--texto);
+    line-height: 1.5;
+    min-height: 100vh;
+}
+
+.texto-suave {
+    color: var(--texto-suave);
+    font-size: 14px;
+}
+
+/* ----------------------------------------------------------------------
+   Cabeçalho
+   ---------------------------------------------------------------------- */
+.cabecalho {
+    padding: 32px 40px 8px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.cabecalho-titulo h1 {
+    font-size: 30px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+}
+
+.cabecalho-titulo .destaque {
+    color: var(--acento);
+}
+
+.cabecalho-titulo p {
+    color: var(--texto-suave);
+    font-size: 15px;
+    margin-top: 2px;
+}
+
+/* ----------------------------------------------------------------------
+   Estrutura e painel do formulário
+   ---------------------------------------------------------------------- */
+.conteudo {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 16px 40px 48px;
+}
+
+.painel {
+    background-color: var(--painel);
+    border: 1px solid var(--borda);
+    padding: 24px;
+}
+
+.formulario {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.grupo {
+    border: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.grupo legend {
+    font-weight: 600;
+    font-size: 15px;
+    margin-bottom: 10px;
+}
+
+.dica {
+    color: var(--texto-fraco);
+    font-weight: 400;
+    font-size: 13px;
+}
+
+label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 13px;
+    color: var(--texto-suave);
+}
+
+input,
+select {
+    font: inherit;
+    font-size: 14px;
+    color: var(--texto);
+    background-color: var(--painel-claro);
+    border: 1px solid var(--borda);
+    padding: 9px 12px;
+    width: 100%;
+}
+
+input:focus,
+select:focus {
+    outline: none;
+    border-color: var(--acento);
+}
+
+select:disabled {
+    opacity: 0.5;
+}
+
+.grade-notas {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
+}
+
+.grade-local {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.campo-largo {
+    grid-column: 1 / -1;
+}
+
+.linha-curso {
+    display: flex;
+    gap: 10px;
+}
+
+/* ----------------------------------------------------------------------
+   Busca de curso com lista de sugestões
+   ---------------------------------------------------------------------- */
+.busca-curso {
+    position: relative;
+    flex: 1;
+}
+
+.sugestoes {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    right: 0;
+    z-index: 50;
+    list-style: none;
+    background-color: var(--painel-claro);
+    border: 1px solid var(--borda);
+    box-shadow: var(--sombra);
+    max-height: 280px;
+    overflow-y: auto;
+    padding: 4px;
+}
+
+/* o atributo hidden precisa vencer o display da lista */
+.sugestoes[hidden] {
+    display: none;
+}
+
+.sugestao,
+.sugestao-vazia {
+    padding: 8px 10px;
+    font-size: 14px;
+}
+
+.sugestao {
+    cursor: pointer;
+}
+
+.sugestao:hover,
+.sugestao.ativa {
+    background-color: var(--painel);
+    color: var(--acento);
+}
+
+.sugestao-vazia {
+    color: var(--texto-fraco);
+}
+
+/* ----------------------------------------------------------------------
+   Etiquetas dos cursos escolhidos
+   ---------------------------------------------------------------------- */
+.etiquetas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.etiqueta {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background-color: var(--painel-claro);
+    border: 1px solid var(--borda);
+    padding: 4px 6px 4px 12px;
+    font-size: 13px;
+}
+
+.etiqueta-remover {
+    background: none;
+    border: none;
+    color: var(--texto-suave);
+    font-size: 16px;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0 4px;
+}
+
+.etiqueta-remover:hover {
+    color: var(--acento);
+}
+
+/* ----------------------------------------------------------------------
+   Botões
+   ---------------------------------------------------------------------- */
+.botao {
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 9px 18px;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: background-color var(--timing), border-color var(--timing);
+    white-space: nowrap;
+}
+
+.botao-primario {
+    background-color: var(--acento);
+    color: #1f1e1d;
+}
+
+.botao-primario:hover {
+    background-color: var(--acento-escuro);
+}
+
+.botao-primario:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.botao-secundario {
+    background-color: transparent;
+    color: var(--texto);
+    border-color: var(--borda);
+}
+
+.botao-secundario:hover {
+    border-color: var(--acento);
+}
+
+.botao-largo {
+    width: 100%;
+    padding: 12px;
+    font-size: 15px;
+}
+
+/* ----------------------------------------------------------------------
+   Resultado: cabeçalho e resumo por faixa
+   ---------------------------------------------------------------------- */
+.resultado {
+    margin-top: 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* o atributo hidden precisa vencer o display:flex acima */
+.resultado[hidden] {
+    display: none;
+}
+
+.resultado-cabecalho h2 {
+    font-size: 22px;
+    font-weight: 600;
+}
+
+.resumo {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
+}
+
+.resumo-cartao {
+    font: inherit;
+    color: var(--texto);
+    text-align: left;
+    background-color: var(--painel);
+    border: 1px solid var(--borda);
+    border-left: 4px solid var(--cor-faixa);
+    padding: 12px 14px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    transition: background-color var(--timing);
+}
+
+.resumo-cartao:hover,
+.resumo-cartao.ativa {
+    background-color: var(--painel-claro);
+}
+
+.resumo-cartao.ativa {
+    border-color: var(--cor-faixa);
+}
+
+.resumo-numero {
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--cor-faixa);
+}
+
+.resumo-rotulo {
+    font-size: 13px;
+    color: var(--texto-suave);
+}
+
+/* cor de cada faixa, usada pelos cartões do resumo e das ofertas */
+.faixa-alta {
+    --cor-faixa: var(--chance-alta);
+}
+
+.faixa-media {
+    --cor-faixa: var(--chance-media);
+}
+
+.faixa-baixa {
+    --cor-faixa: var(--chance-baixa);
+}
+
+.faixa-sem-chance {
+    --cor-faixa: var(--chance-sem-chance);
+}
+
+.faixa-inelegivel {
+    --cor-faixa: var(--chance-inelegivel);
+}
+
+/* ----------------------------------------------------------------------
+   Lista de ofertas
+   ---------------------------------------------------------------------- */
+.lista-ofertas {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.oferta {
+    background-color: var(--painel);
+    border: 1px solid var(--borda);
+    border-left: 4px solid var(--cor-faixa);
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    animation: fadeIn var(--timing) ease-in-out forwards;
+}
+
+.oferta-topo {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.oferta-topo h3 {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.oferta-instituicao {
+    font-size: 14px;
+}
+
+.oferta-chance {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+    flex-shrink: 0;
+}
+
+.oferta-percentual {
+    font-size: 26px;
+    font-weight: 600;
+    line-height: 1;
+    color: var(--cor-faixa);
+}
+
+.selo {
+    font-size: 12px;
+    color: var(--cor-faixa);
+    border: 1px solid var(--cor-faixa);
+    padding: 1px 10px;
+    white-space: nowrap;
+}
+
+.barra {
+    height: 6px;
+    background-color: var(--painel-claro);
+    overflow: hidden;
+}
+
+.barra-valor {
+    height: 100%;
+    background-color: var(--cor-faixa);
+}
+
+.oferta-dados {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 24px;
+    font-size: 13px;
+}
+
+.oferta-dados dt {
+    color: var(--texto-fraco);
+}
+
+.oferta-dados dd {
+    font-weight: 600;
+}
+
+.oferta-motivo {
+    font-size: 13px;
+    color: var(--chance-baixa);
+}
+
+.mensagem-vazia {
+    color: var(--texto-suave);
+    text-align: center;
+    padding: 24px;
+}
+
+.rodape {
+    margin-top: 32px;
+    font-size: 13px;
+    color: var(--texto-fraco);
+    text-align: center;
+}
+
+/* ----------------------------------------------------------------------
+   Toast (avisos temporários)
+   ---------------------------------------------------------------------- */
+#aviso {
+    position: fixed;
+    top: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 300px;
+    z-index: 200;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.toast {
+    display: block;
+    text-align: center;
+    background-color: var(--painel-claro);
+    border: 1px solid var(--borda);
+    color: var(--texto);
+    padding: 12px 20px;
+    font-size: 14px;
+    box-shadow: var(--sombra);
+    z-index: 200;
+    animation: fadeIn var(--timing) ease-in-out forwards;
+}
+
+.toast.erro {
+    border-color: var(--acento-escuro);
+}
+
+.fadeOut {
+    animation: fadeOut var(--timing) ease-in-out forwards;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes fadeOut {
+    from {
+        opacity: 1;
+    }
+
+    to {
+        opacity: 0;
+    }
+}
+
+/* ----------------------------------------------------------------------
+   Responsividade
+   ---------------------------------------------------------------------- */
+@media (max-width: 760px) {
+
+    .cabecalho,
+    .conteudo {
+        padding-left: 18px;
+        padding-right: 18px;
+    }
+
+    .grade-notas {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .grade-local,
+    .resumo {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .oferta-topo {
+        flex-direction: column;
+    }
+
+    .oferta-chance {
+        flex-direction: row;
+        align-items: center;
+    }
+}

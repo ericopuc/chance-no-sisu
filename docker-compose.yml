@@ -1,0 +1,22 @@
+# Sobe a API e a interface juntas (opcional: cada módulo também sobe sozinho com o
+# próprio Dockerfile, como descrito no README)
+services:
+  api:
+    build: ./api
+    container_name: chance-no-sisu-api
+    ports:
+      - "5000:5000"
+    volumes:
+      # banco SQLite com o catálogo, preservado entre execuções
+      - chance-no-sisu-db:/app/database
+
+  front:
+    build: ./front
+    container_name: chance-no-sisu-front
+    ports:
+      - "8080:80"
+    depends_on:
+      - api
+
+volumes:
+  chance-no-sisu-db:
